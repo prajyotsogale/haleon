@@ -1,0 +1,12 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.avatar {
+  @include circle(var(--avatar-size));
+
+  background: color-mix(in oklab, var(--avatar-color) 28%, var(--color-surface));
+  font-size: calc(var(--avatar-size) * 0.36);
+  font-weight: $font-weight-medium;
+  letter-spacing: 0;
+  line-height: 1;
+}

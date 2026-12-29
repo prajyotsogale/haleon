@@ -1,0 +1,26 @@
+@use 'mixins' as *;
+
+.ring {
+  @include circle(3.5rem);
+
+  position: relative;
+
+  > svg:first-child {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+
+  circle {
+    fill: none;
+    stroke-width: 5;
+  }
+}
+
+.track {
+  stroke: color-mix(in oklab, var(--ring-color) 25%, var(--color-surface));
+}
+
+.progress {
+  stroke: var(--ring-color);
+}

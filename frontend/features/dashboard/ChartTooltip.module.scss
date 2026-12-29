@@ -1,0 +1,22 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.tooltip {
+  @include stack(0.1rem);
+
+  padding: $space-3 $space-5 $space-2;
+  border-radius: $radius-md $radius-md $radius-md 0;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  white-space: nowrap;
+
+  span {
+    font-size: $font-size-xs;
+    opacity: 0.75;
+  }
+
+  strong {
+    font-size: $font-size-md;
+    font-weight: $font-weight-regular;
+  }
+}

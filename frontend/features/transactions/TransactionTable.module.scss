@@ -1,0 +1,9 @@
+@use 'variables' as *;
+
+.details small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--color-text-muted);
+  font-size: $font-size-xs;
+  overflow-wrap: anywhere;
+}

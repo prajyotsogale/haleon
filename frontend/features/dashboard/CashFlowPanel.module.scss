@@ -1,0 +1,33 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.card {
+  @include flex(stretch, space-between, $space-3);
+
+  flex-direction: row;
+  min-height: 9.6rem;
+}
+
+.summary {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+
+.month {
+  margin-top: $space-2;
+  color: var(--color-text-muted);
+  font-size: $font-size-md;
+}
+
+.total {
+  margin-top: auto;
+  padding-top: $space-4;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+}
+
+.chart {
+  flex: 0 1 8rem;
+  min-width: 4rem;
+}

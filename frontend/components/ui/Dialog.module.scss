@@ -1,0 +1,47 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-xl;
+  background: var(--color-surface);
+  box-shadow: $shadow-overlay;
+  color: var(--color-text);
+
+  &::backdrop {
+    background: rgb(12 35 43 / 45%);
+  }
+}
+
+.panel {
+  padding: $space-6;
+}
+
+.header {
+  @include flex(center, space-between, $space-4);
+
+  margin-bottom: $space-5;
+}
+
+.close {
+  @include circle(2.5rem);
+  @include focus-ring;
+
+  background: var(--color-surface-soft);
+}
+
+.body {
+  @include stack($space-3);
+
+  color: var(--color-text-muted);
+}
+
+.footer {
+  @include flex(center, flex-end, $space-3);
+
+  margin-top: $space-6;
+}

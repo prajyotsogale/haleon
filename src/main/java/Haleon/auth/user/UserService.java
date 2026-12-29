@@ -1,12 +1,15 @@
 package Haleon.auth.user;
 
-import java.util.List;
+import Haleon.auth.userdetails.UserPrincipal;
+import Haleon.common.PageQuery;
+import Haleon.common.PageResponse;
 
 public interface UserService {
-    User getUserById(int id);
-    User createUser(User user);
-    User updateUser(User user);
-    void deleteUserById(int id);
-    List<User> getAllUsers();
-    User getUserByEmail(String email);
+    PageResponse<UserResponse> searchUsers(UserFilter filter, PageQuery pageQuery);
+    UserResponse getUser(int id);
+    UserResponse createUser(CreateUserRequest request, UserPrincipal actor);
+    UserResponse updateUser(int id, UpdateUserRequest request, UserPrincipal actor);
+    UserResponse changeStatus(int id, boolean enabled, UserPrincipal actor);
+    UserResponse changeRoles(int id, UpdateUserRolesRequest request, UserPrincipal actor);
+    void changePassword(ChangePasswordRequest request, UserPrincipal actor);
 }

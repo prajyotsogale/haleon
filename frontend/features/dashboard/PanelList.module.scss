@@ -1,0 +1,54 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.item {
+  @include flex($gap: $space-3);
+
+  width: 100%;
+  text-align: start;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  @include truncate;
+
+  display: block;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-book;
+
+  @include below('sm') {
+    font-size: $font-size-md;
+  }
+}
+
+.subtitle {
+  @include truncate;
+
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+}
+
+.figures {
+  flex: none;
+  text-align: end;
+}
+
+.symbol {
+  @include circle(2.9rem);
+
+  border: 1px solid var(--color-border);
+}

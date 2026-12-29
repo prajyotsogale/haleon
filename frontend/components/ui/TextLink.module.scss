@@ -1,0 +1,16 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.link {
+  @include focus-ring;
+
+  border-radius: 0.25rem;
+  color: var(--color-text-muted);
+  font-size: $font-size-lg;
+  white-space: nowrap;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: var(--color-text);
+  }
+}

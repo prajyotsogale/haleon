@@ -1,0 +1,18 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.layout {
+  display: grid;
+  align-items: start;
+  gap: $space-4;
+
+  @include from('lg') {
+    grid-template-columns: 24rem minmax(0, 1fr);
+  }
+}
+
+.balance {
+  margin-bottom: $space-6;
+  font-size: $font-size-3xl;
+  letter-spacing: -0.03em;
+}

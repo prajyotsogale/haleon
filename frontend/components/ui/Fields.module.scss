@@ -1,0 +1,62 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.field {
+  @include stack($space-2);
+
+  min-width: 0;
+}
+
+.label {
+  font-size: $font-size-sm;
+}
+
+.control {
+  @include control;
+}
+
+.select {
+  position: relative;
+  display: block;
+
+  select {
+    @include truncate;
+
+    padding-right: $space-12;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    right: $space-5;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}
+
+.hint,
+.error {
+  font-size: $font-size-xs;
+}
+
+.hint {
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: var(--color-negative);
+}
+
+.checkbox {
+  @include flex($gap: $space-2);
+
+  cursor: pointer;
+
+  input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-ink);
+  }
+}

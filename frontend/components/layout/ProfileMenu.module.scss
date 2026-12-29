@@ -1,0 +1,52 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.container {
+  position: relative;
+}
+
+.trigger {
+  @include focus-ring;
+
+  display: block;
+  border-radius: 50%;
+}
+
+.panel {
+  position: absolute;
+  z-index: $z-menu;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  width: 16rem;
+  padding: $space-4;
+  border-radius: $radius-lg;
+  background: var(--color-surface);
+  box-shadow: $shadow-overlay;
+}
+
+.name {
+  padding: 0 $space-3;
+  font-weight: $font-weight-medium;
+}
+
+.email {
+  @include truncate;
+
+  margin-bottom: $space-3;
+  padding: 0 $space-3;
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+}
+
+.item {
+  @include flex($gap: $space-3);
+  @include focus-ring;
+
+  width: 100%;
+  padding: $space-3;
+  border-radius: $radius-sm;
+
+  &:hover {
+    background: var(--color-surface-soft);
+  }
+}

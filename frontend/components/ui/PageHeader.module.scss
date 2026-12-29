@@ -1,0 +1,29 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  @include flex(flex-end, space-between, $space-4);
+
+  flex-wrap: wrap;
+  margin: $space-3 0 $space-6;
+  padding: 0 $space-2;
+
+  p {
+    margin-top: $space-2;
+    color: var(--color-text-muted);
+  }
+}
+
+.actions {
+  --color-surface-soft: var(--color-surface);
+
+  @include flex($gap: $space-3);
+
+  flex-wrap: wrap;
+}
+
+@media print {
+  .header {
+    display: none;
+  }
+}

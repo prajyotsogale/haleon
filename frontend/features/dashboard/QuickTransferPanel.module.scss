@@ -1,0 +1,52 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.payees {
+  @include stack($space-3);
+
+  margin-bottom: $space-4;
+}
+
+.row {
+  @include flex(center, flex-start, 0.72rem);
+
+  --payee-size: 3.3rem;
+
+  @include below('sm') {
+    --payee-size: 2.9rem;
+
+    gap: $space-2;
+  }
+}
+
+.search {
+  @include circle(var(--payee-size));
+  @include focus-ring;
+
+  background: var(--color-surface-soft);
+}
+
+.payee {
+  @include focus-ring;
+
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 var(--color-accent);
+  transition: box-shadow $transition-fast;
+
+  &[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-accent);
+  }
+}
+
+.noMatch {
+  color: var(--color-text-muted);
+}
+
+.addPayee {
+  align-self: flex-start;
+  margin-bottom: $space-4;
+}
+
+.submit {
+  margin-top: $space-2;
+}

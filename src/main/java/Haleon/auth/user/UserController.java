@@ -1,73 +1,70 @@
 package Haleon.auth.user;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import Haleon.auth.userdetails.UserPrincipal;
+import Haleon.common.PageQuery;
+import Haleon.common.PageResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.node.ObjectNode;
-
-import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/users")
+@RequiredArgsConstructor
 public class UserController {
-    private UserService userService;
-    private ObjectMapper objectMapper;
 
-    @Autowired
-    public UserController(UserService userService, ObjectMapper objectMapper){
-        this.objectMapper = objectMapper;
-        this.userService = userService;
+    private final UserService userService;
+
+    @PreAuthorize("hasAnyRole('EMPLOYEE', 'ADMIN')")
+    @GetMapping
+    public PageResponse<UserResponse> getUsers(UserFilter filter, @Valid PageQuery pageQuery) {
+        return userService.searchUsers(filter, pageQuery);
     }
 
-    @PreAuthorize("isAuthenticated()")
-    @GetMapping("")
-    public List<User> getAllUsers(){
-        return userService.getAllUsers();
-    }
-
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("hasAnyRole('EMPLOYEE', 'ADMIN')")
     @GetMapping("/{id}")
-    public User getUserById(@PathVariable int id){
-        return userService.getUserById(id);
+    public UserResponse getUser(@PathVariable int id) {
+        return userService.getUser(id);
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping("")
-    public User saveUser(@RequestBody User user){
-        return userService.createUser(user);
-    }
-
-    @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("/{id}")
-    public User updateUser(@PathVariable int id, @RequestBody User user){
-        user.setId(id);
-        return userService.updateUser(user);
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponse createUser(@Valid @RequestBody CreateUserRequest request,
+                                   @AuthenticationPrincipal UserPrincipal principal) {
+        return userService.createUser(request, principal);
     }
 
     @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/{id}")
-    public User partialUpdateUser(@PathVariable int id, @RequestBody Map<String, Object> patchPayload){
-        User user = userService.getUserById(id);
-        if(patchPayload.containsKey("id")){
-            throw new RuntimeException("User id is not allowed in request body: "+id);
-        }
-        User updatedUser = applyPatchToUser(user, patchPayload);
-        return userService.updateUser(updatedUser);
+    public UserResponse updateUser(@PathVariable int id,
+                                   @Valid @RequestBody UpdateUserRequest request,
+                                   @AuthenticationPrincipal UserPrincipal principal) {
+        return userService.updateUser(id, request, principal);
     }
 
-    public User applyPatchToUser(User user, Map<String, Object> patchPayload){
-        ObjectNode userNode = objectMapper.convertValue(user, ObjectNode.class);
-        ObjectNode patchNode = objectMapper.convertValue(patchPayload, ObjectNode.class);
-        userNode.setAll(patchNode);
-        return objectMapper.convertValue(userNode, User.class);
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{id}/status")
+    public UserResponse changeStatus(@PathVariable int id,
+                                     @Valid @RequestBody UpdateUserStatusRequest request,
+                                     @AuthenticationPrincipal UserPrincipal principal) {
+        return userService.changeStatus(id, request.enabled(), principal);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/{id}/roles")
+    public UserResponse changeRoles(@PathVariable int id,
+                                    @Valid @RequestBody UpdateUserRolesRequest request,
+                                    @AuthenticationPrincipal UserPrincipal principal) {
+        return userService.changeRoles(id, request, principal);
     }
 
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
-    public void deleteUserById(@PathVariable int id){
-        userService.deleteUserById(id);
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deactivateUser(@PathVariable int id, @AuthenticationPrincipal UserPrincipal principal) {
+        userService.changeStatus(id, false, principal);
     }
-
 }

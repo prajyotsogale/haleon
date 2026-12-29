@@ -1,0 +1,12 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.layout {
+  display: grid;
+  align-items: start;
+  gap: $space-4;
+
+  @include from('md') {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}

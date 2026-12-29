@@ -1,0 +1,18 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.name {
+  @include flex($gap: $space-3);
+
+  text-align: start;
+
+  small {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: $font-size-xs;
+  }
+}
+
+.actions {
+  @include flex(center, flex-end, $space-2);
+}

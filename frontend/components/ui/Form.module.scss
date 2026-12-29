@@ -1,0 +1,30 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.form {
+  @include stack($space-4);
+}
+
+.row {
+  display: grid;
+  gap: $space-4;
+
+  @include from('md') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.actions {
+  @include flex(center, flex-end, $space-3);
+
+  flex-wrap: wrap;
+  margin-top: $space-2;
+}
+
+.error {
+  padding: $space-3 $space-4;
+  border-radius: $radius-sm;
+  background: var(--color-negative-soft);
+  color: var(--color-negative);
+  font-size: $font-size-sm;
+}

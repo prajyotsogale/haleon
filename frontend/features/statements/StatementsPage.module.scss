@@ -1,0 +1,44 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.actions {
+  @include flex(center, flex-end, $space-3);
+
+  margin-bottom: $space-5;
+}
+
+.letterhead {
+  display: none;
+}
+
+.summary {
+  margin-bottom: $space-5;
+  padding: $space-5;
+  border-radius: $radius-md;
+  background: var(--color-surface-soft);
+
+  dl {
+    @include from('md') {
+      flex-direction: row;
+      justify-content: space-between;
+
+      div {
+        flex-direction: column;
+        gap: $space-1;
+      }
+
+      dd {
+        font-size: $font-size-xl;
+        text-align: start;
+      }
+    }
+  }
+}
+
+@media print {
+  .letterhead {
+    @include flex(flex-start, space-between);
+
+    margin-bottom: $space-6;
+  }
+}

@@ -1,0 +1,75 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.card {
+  @include focus-ring;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 13.4rem;
+  padding: 1.6rem 1.4rem;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgb(125 190 165 / 90%), transparent),
+    radial-gradient(75% 75% at 100% 0%, #03a698, transparent),
+    radial-gradient(60% 55% at 22% 100%, #4a72bd, transparent),
+    linear-gradient(180deg, #0c8fa3 10%, #1660b4 85%);
+  color: #fff;
+  isolation: isolate;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(200deg, #12b8a0 20%, #1b62c2 85%);
+    content: '';
+    mask-image:
+      repeating-linear-gradient(90deg, #000 0 0.2rem, transparent 0.2rem 0.55rem),
+      radial-gradient(circle at 76% 52%, rgb(0 0 0 / 85%) 26%, rgb(0 0 0 / 40%) 46%, transparent 62%);
+    mask-composite: intersect;
+  }
+}
+
+.dark {
+  background: #050708;
+
+  &::before {
+    background: linear-gradient(215deg, #17a673 12%, #12b0a2 38%, #2b7fd0 78%);
+    mask-image:
+      repeating-linear-gradient(90deg, #000 0 0.2rem, transparent 0.2rem 0.5rem),
+      radial-gradient(circle at 70% 56%, #000 32%, rgb(0 0 0 / 38%) 46%, rgb(0 0 0 / 22%) 58%, transparent 68%);
+  }
+}
+
+.row {
+  @include flex(flex-end, space-between, $space-3);
+
+  &:first-child {
+    align-items: center;
+  }
+}
+
+.balance {
+  @include truncate;
+
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.type,
+.number {
+  display: block;
+}
+
+.type {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+}
+
+.number {
+  font-size: $font-size-xl;
+}

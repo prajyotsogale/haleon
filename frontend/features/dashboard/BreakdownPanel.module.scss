@@ -1,0 +1,79 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.content {
+  @include flex(center, flex-start, $space-12);
+
+  flex: 1;
+
+  @include below('sm') {
+    flex-direction: column;
+    gap: $space-6;
+  }
+}
+
+.chart {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 14.8rem;
+  height: 14.8rem;
+}
+
+.total {
+  @include stack($space-1);
+
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    color: var(--color-text-muted);
+    font-size: $font-size-sm;
+  }
+
+  strong {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.legend {
+  @include flex($gap: $space-4 $space-3);
+
+  @include below('sm') {
+    justify-content: center;
+    gap: $space-2;
+  }
+
+  flex-wrap: wrap;
+
+  li {
+    @include flex($gap: $space-2);
+
+    min-height: 2.7rem;
+    padding: 0 $space-5 0 $space-4;
+    border-radius: $radius-pill;
+    background: color-mix(in oklab, var(--slice-color) 22%, var(--color-surface));
+    font-size: $font-size-lg;
+
+    @include below('sm') {
+      min-height: 2.4rem;
+      padding: 0 $space-3;
+      font-size: $font-size-md;
+    }
+
+    &::before {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--slice-color);
+      content: '';
+    }
+  }
+
+  strong {
+    font-weight: $font-weight-medium;
+  }
+}

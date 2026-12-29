@@ -1,0 +1,48 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.stacked small {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--color-text-muted);
+  font-size: $font-size-xs;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  @include flex(center, flex-end, $space-2);
+
+  flex-wrap: wrap;
+}
+
+.figures {
+  display: grid;
+  gap: $space-4;
+  margin-bottom: $space-4;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin-top: $space-4;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-medium;
+    letter-spacing: -0.02em;
+  }
+}
+
+.figure {
+  padding: $space-6;
+  border-radius: $radius-xl;
+  background: var(--color-surface);
+}
+
+.roles {
+  @include stack($space-3);
+
+  legend {
+    margin-bottom: $space-3;
+  }
+}

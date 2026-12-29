@@ -1,0 +1,64 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.currency {
+  @include flex($gap: $space-2);
+
+  min-height: 2.5rem;
+  padding: 0 $space-4;
+  border: 1px solid var(--color-border);
+  border-radius: $radius-pill;
+  font-size: $font-size-xl;
+}
+
+.flag {
+  @include circle(1.35rem);
+
+  background: linear-gradient(#ff9a36 33%, #fff 33% 66%, #128a3a 66%);
+  box-shadow: inset 0 0 0 1px rgb(12 35 43 / 12%);
+}
+
+.total {
+  margin-bottom: $space-5;
+  font-size: $font-size-hero;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.accounts {
+  display: flex;
+  flex: 1;
+  gap: $space-4;
+  margin: 0 (-$space-6) (-$space-2);
+  padding: 0 $space-6 $space-2;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+
+  @include below('sm') {
+    margin-inline: (-$space-5);
+    padding-inline: $space-5;
+  }
+
+  a {
+    flex: 1 0 14.5rem;
+    scroll-snap-align: center;
+  }
+}
+
+.add {
+  @include focus-ring;
+  @include stack($space-2);
+
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 7.1rem;
+  border-radius: $radius-lg;
+  background: var(--color-surface-soft);
+  font-size: $font-size-md;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+}

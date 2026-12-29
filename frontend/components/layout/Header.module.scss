@@ -1,0 +1,159 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.header {
+  --header-control: 3.3rem;
+
+  @include flex(center, space-between, $space-5);
+
+  position: relative;
+  z-index: $z-header;
+
+  @include below('sm') {
+    --header-control: 2.9rem;
+
+    gap: $space-3;
+  }
+}
+
+.home {
+  @include focus-ring(4px);
+
+  border-radius: $radius-sm;
+}
+
+.menu {
+  @include flex($gap: $space-4);
+
+  flex: 1;
+  justify-content: space-between;
+
+  @include below('lg') {
+    @include stack($space-4);
+
+    position: absolute;
+    z-index: $z-menu;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    padding: $space-4;
+    border-radius: $radius-lg;
+    background: var(--color-surface);
+    box-shadow: $shadow-overlay;
+
+    &.open {
+      display: flex;
+    }
+  }
+}
+
+.items {
+  @include flex($gap: $space-1);
+
+  @include below('lg') {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+.item {
+  @include focus-ring;
+
+  display: block;
+  padding: 0.75rem 0.9rem 0.6rem;
+  border-radius: $radius-pill;
+  color: var(--color-text-muted);
+  font-size: $font-size-md;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &[aria-current] {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  @include below('lg') {
+    &[aria-current] {
+      background: var(--color-surface-soft);
+    }
+  }
+}
+
+.search {
+  @include flex($gap: $space-3);
+
+  flex: 0 1 22.5rem;
+  min-width: 8rem;
+  height: var(--header-control);
+  padding: 0 $space-5;
+  border-radius: $radius-pill;
+  background: var(--color-surface);
+
+  &:focus-within {
+    outline: 2px solid var(--color-focus);
+  }
+
+  input {
+    padding-top: $optical-offset;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    color: inherit;
+    font-size: $font-size-lg;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+    }
+  }
+
+  @include below('lg') {
+    flex: none;
+    background: var(--color-surface-soft);
+  }
+}
+
+.controls {
+  @include flex($gap: $space-4);
+
+  @include below('sm') {
+    gap: $space-2;
+  }
+}
+
+.control {
+  @include circle(var(--header-control));
+  @include focus-ring;
+
+  position: relative;
+  background: var(--color-surface);
+}
+
+.dot {
+  position: absolute;
+  top: 28%;
+  right: 28%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.menuButton {
+  @include from('lg') {
+    display: none;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
+}

@@ -1,27 +1,23 @@
 package Haleon.auth.userdetails;
 
-import Haleon.auth.user.User;
-import Haleon.auth.user.UserService;
-import Haleon.auth.user.UserServiceImpl;
-import org.springframework.beans.factory.annotation.Autowired;
+import Haleon.auth.user.UserAccountFactory;
+import Haleon.auth.user.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class UserDetailsServiceImpl implements UserDetailsService {
 
-    private final UserService userService;
-
-    @Autowired
-    public UserDetailsServiceImpl(UserService userService){
-        this.userService = userService;
-    }
+    private final UserRepository userRepository;
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        User user = userService.getUserByEmail(email);
-        return new UserPrincipal(user);
+        return userRepository.findByEmail(UserAccountFactory.normalizeEmail(email))
+                .map(UserPrincipal::new)
+                .orElseThrow(() -> new UsernameNotFoundException("Unknown user"));
     }
 }

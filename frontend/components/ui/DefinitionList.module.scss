@@ -1,0 +1,20 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.list {
+  @include stack($space-3);
+
+  div {
+    @include flex(baseline, space-between, $space-4);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+    text-align: end;
+  }
+}

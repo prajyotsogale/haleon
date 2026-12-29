@@ -1,0 +1,33 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.region {
+  @include stack($space-2);
+
+  position: fixed;
+  z-index: $z-toast;
+  right: $space-6;
+  bottom: $space-6;
+  left: $space-6;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.toast {
+  @include flex($gap: $space-3);
+
+  max-width: 28rem;
+  padding: $space-4 $space-5;
+  border-radius: $radius-md;
+  background: var(--color-ink);
+  box-shadow: $shadow-raised;
+  color: var(--color-on-ink);
+}
+
+.success svg {
+  color: var(--chart-mint);
+}
+
+.error svg {
+  color: var(--chart-coral);
+}

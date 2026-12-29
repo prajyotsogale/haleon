@@ -1,0 +1,36 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.logo {
+  @include flex($gap: $space-3);
+}
+
+.name {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-medium;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: translateY(0.06em);
+
+  @include from('sm') {
+    font-size: $font-size-3xl;
+  }
+}
+
+.disc {
+  fill: var(--color-accent);
+}
+
+.stem {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.bar {
+  stroke: var(--color-surface);
+  stroke-linecap: round;
+  stroke-width: 5;
+}

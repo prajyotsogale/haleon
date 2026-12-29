@@ -1,0 +1,80 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.button {
+  @include flex(center, center, $space-2);
+  @include focus-ring;
+
+  flex: none;
+  border-radius: $radius-pill;
+  font-weight: $font-weight-regular;
+  white-space: nowrap;
+  transition: background-color $transition-fast, color $transition-fast;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.md {
+  min-height: $control-height;
+  padding: $optical-offset $space-6 0;
+  font-size: $font-size-lg;
+}
+
+.sm {
+  min-height: $control-height-sm;
+  padding: $optical-offset $space-4 0;
+  font-size: $font-size-sm;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.primary {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+
+  &:hover:not(:disabled) {
+    background: var(--color-ink-hover);
+  }
+}
+
+.secondary {
+  background: var(--color-surface-soft);
+
+  &:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+  }
+}
+
+.danger {
+  background: var(--color-negative);
+  color: var(--color-on-ink);
+}
+
+.ghost {
+  color: var(--color-text-muted);
+
+  &:hover:not(:disabled) {
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+  }
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

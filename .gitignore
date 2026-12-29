@@ -16,6 +16,9 @@ target/
 ### IntelliJ IDEA ###
 .idea
 .env
+.env.*
+!.env.example
+.DS_Store
 *.iws
 *.iml
 *.ipr
@@ -32,3 +35,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Frontend ###
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+next-env.d.ts

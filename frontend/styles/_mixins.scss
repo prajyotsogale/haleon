@@ -1,0 +1,80 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+@mixin from($breakpoint) {
+  @media (min-width: map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin below($breakpoint) {
+  @media (width < map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin flex($align: center, $justify: flex-start, $gap: 0) {
+  display: flex;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+@mixin stack($gap: $space-4) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin circle($size) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+}
+
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: $offset;
+  }
+}
+
+@mixin control {
+  width: 100%;
+  min-height: $control-height;
+  padding: $optical-offset $space-5 0;
+  border: 1px solid transparent;
+  border-radius: $radius-pill;
+  background: var(--color-surface-soft);
+  color: var(--color-text);
+  font-size: $font-size-md;
+  transition: border-color $transition-fast;
+
+  @include focus-ring(1px);
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-negative);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+@mixin stripes($color, $width) {
+  background-image: repeating-linear-gradient(90deg, $color 0 $width, transparent $width ($width * 2));
+}

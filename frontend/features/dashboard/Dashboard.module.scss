@@ -1,0 +1,105 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$gap: 1.1rem;
+
+.grid {
+  display: grid;
+  flex: 1;
+  gap: $gap;
+
+  @include from('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from('lg') {
+    grid-template:
+      'recent balance side' auto
+      'goals cashFlow side' auto
+      'goals breakdown side' 1fr / minmax(0, 424fr) minmax(0, 832fr) minmax(0, 434fr);
+  }
+}
+
+.cashFlow {
+  display: grid;
+  gap: $gap;
+
+  @include from('sm') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// On small screens money movement comes first, so the source order is overridden below the desktop layout.
+@include below('lg') {
+  .side {
+    display: contents;
+  }
+
+  .balance {
+    order: 1;
+  }
+
+  .cashFlow {
+    order: 2;
+  }
+
+  .transfer {
+    order: 3;
+  }
+
+  .recent {
+    order: 4;
+  }
+
+  .breakdown {
+    order: 5;
+  }
+
+  .goals {
+    order: 6;
+  }
+
+  .trends {
+    order: 7;
+  }
+
+  .balance,
+  .cashFlow,
+  .breakdown {
+    @include from('md') {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@include from('lg') {
+  .side {
+    @include stack($gap);
+
+    grid-area: side;
+  }
+
+  .recent {
+    grid-area: recent;
+  }
+
+  .balance {
+    grid-area: balance;
+  }
+
+  .goals {
+    grid-area: goals;
+  }
+
+  .cashFlow {
+    grid-area: cashFlow;
+  }
+
+  .breakdown {
+    grid-area: breakdown;
+  }
+
+  .trends {
+    flex: 1;
+  }
+}

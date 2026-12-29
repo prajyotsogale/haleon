@@ -1,0 +1,29 @@
+@use 'variables' as *;
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem 0.2rem;
+  border-radius: $radius-pill;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+.neutral {
+  background: var(--color-surface-soft);
+}
+
+.positive {
+  background: var(--color-positive-soft);
+  color: var(--color-positive);
+}
+
+.negative {
+  background: var(--color-negative-soft);
+  color: var(--color-negative);
+}
+
+.warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}

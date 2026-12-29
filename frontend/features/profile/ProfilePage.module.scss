@@ -1,0 +1,22 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.layout {
+  display: grid;
+  align-items: start;
+  gap: $space-4;
+
+  @include from('md') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form {
+  margin-top: $space-6;
+}
+
+.history {
+  @include from('md') {
+    grid-column: 1 / -1;
+  }
+}
