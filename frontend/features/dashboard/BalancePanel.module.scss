@@ -23,14 +23,19 @@
   font-size: $font-size-hero;
   letter-spacing: -0.035em;
   line-height: 1;
+
+  @include from('lg') {
+    margin-bottom: $space-4;
+    font-size: 3rem;
+  }
 }
 
 .accounts {
   display: flex;
   flex: 1;
   gap: $space-4;
-  margin: 0 (-$space-6) (-$space-2);
-  padding: 0 $space-6 $space-2;
+  margin: 0 calc(-1 * var(--card-padding, #{$space-6})) (-$space-2);
+  padding: 0 var(--card-padding, #{$space-6}) $space-2;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
@@ -43,6 +48,11 @@
   a {
     flex: 1 0 14.5rem;
     scroll-snap-align: center;
+
+    @include from('lg') {
+      min-height: 11rem;
+      padding-block: $space-5;
+    }
   }
 }
 

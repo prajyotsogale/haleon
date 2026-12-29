@@ -1,6 +1,10 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
+.list {
+  margin-bottom: $space-4;
+}
+
 .goal {
   @include focus-ring(4px);
 
@@ -15,5 +19,5 @@
 }
 
 .add {
-  margin-top: $space-5;
+  margin-top: auto;
 }

@@ -82,7 +82,7 @@ Server data lives in TanStack Query only. A mutation invalidates the queries it 
 
 SCSS Modules without a utility framework. `styles/_variables.scss` holds spacing, type, radius and breakpoint tokens, `styles/_theme.scss` holds colours as CSS custom properties and `styles/_mixins.scss` holds shared patterns. Modules load them with `@use 'variables'`.
 
-The three-column dashboard starts at 80rem and scales with the window. Between 48rem and 80rem it uses two columns, and below that one column ordered by importance: balance, cash flow, transfer, history.
+The three-column dashboard starts at 80rem and scales with the tighter of window width and height, so it fits on one screen. Between 48rem and 80rem it uses two columns, and below that one column ordered by importance: balance, cash flow, transfer, history.
 
 Chart colours come from the reference design. Mint and yellow have low contrast on white, so each slice is separated by a gap and always listed by name and percentage; colour is never the only cue.
 

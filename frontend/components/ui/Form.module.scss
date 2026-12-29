@@ -2,7 +2,7 @@
 @use 'mixins' as *;
 
 .form {
-  @include stack($space-4);
+  @include stack(var(--form-gap, #{$space-4}));
 }
 
 .row {

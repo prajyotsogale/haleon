@@ -2,29 +2,18 @@
 @use 'reset';
 @use 'typography';
 @use 'utilities';
-@use 'mixins' as *;
 
 html {
   min-height: 100%;
-  background: linear-gradient(
-    112deg,
-    var(--color-backdrop-start),
-    var(--color-backdrop-middle) 42%,
-    var(--color-backdrop-end)
-  );
-  background-attachment: fixed;
+  background: var(--color-page);
 }
 
 body {
-  @include stripes(rgb(255 255 255 / 9%), 1.1rem);
-
-  display: flow-root;
   min-height: 100dvh;
 }
 
 @media print {
-  html,
-  body {
+  html {
     background: none;
   }
 }

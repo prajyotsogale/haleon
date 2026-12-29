@@ -78,7 +78,7 @@ function Breakdown({ slices, label, total, currency }: BreakdownProps) {
               startAngle={90}
               endAngle={-270}
               paddingAngle={slices.length > 1 ? 3 : 0}
-              cornerRadius={8}
+              cornerRadius={6}
               stroke="none"
               isAnimationActive={false}
               rootTabIndex={-1}

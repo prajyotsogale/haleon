@@ -3,10 +3,12 @@
 
 .list {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: space-between;
   gap: $space-4;
+
+  @include from('lg') {
+    gap: 0.7rem;
+  }
 }
 
 .item {

@@ -9,6 +9,10 @@
   position: relative;
   z-index: $z-header;
 
+  @include from('lg') {
+    --header-control: 3rem;
+  }
+
   @include below('sm') {
     --header-control: 2.9rem;
 

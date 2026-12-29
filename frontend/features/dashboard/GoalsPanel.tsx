@@ -40,7 +40,7 @@ export function GoalsPanel({ content, className }: { content: DashboardContent; 
               <p>Set a target and track how close you are.</p>
             </EmptyState>
           ) : (
-            <ul className={list.list}>
+            <ul className={classNames(list.list, styles.list)}>
               {rows.slice(0, expanded ? undefined : limit).map((goal, index) => (
                 <li key={goal.id}>
                   <button

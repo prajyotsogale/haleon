@@ -50,7 +50,7 @@
 
 @mixin control {
   width: 100%;
-  min-height: $control-height;
+  min-height: var(--control-height, #{$control-height});
   padding: $optical-offset $space-5 0;
   border: 1px solid transparent;
   border-radius: $radius-pill;
@@ -73,8 +73,4 @@
     cursor: not-allowed;
     opacity: 0.6;
   }
-}
-
-@mixin stripes($color, $width) {
-  background-image: repeating-linear-gradient(90deg, $color 0 $width, transparent $width ($width * 2));
 }

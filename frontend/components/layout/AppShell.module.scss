@@ -5,22 +5,12 @@
   display: flex;
   flex-direction: column;
   max-width: 120rem;
-  min-height: calc(100dvh - 1.5rem);
-  margin: $space-3;
+  min-height: 100dvh;
+  margin-inline: auto;
   padding: $space-4;
-  border-radius: $radius-xl;
-  background:
-    radial-gradient(38% 42% at 0% 46%, var(--color-frame-glow), transparent),
-    radial-gradient(30% 26% at 42% 52%, rgb(201 239 249 / 60%), transparent),
-    radial-gradient(45% 40% at 100% 100%, var(--color-frame-shade), transparent),
-    var(--color-frame);
 
   @include from('lg') {
-    padding: 2.1rem $space-6 $space-6;
-  }
-
-  @media (min-width: 121.5rem) {
-    margin-inline: auto;
+    padding: $space-5 $space-6;
   }
 }
 
@@ -28,13 +18,11 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  margin-top: $space-6;
+  margin-top: $space-5;
 }
 
 @media print {
   .frame {
-    margin: 0;
     padding: 0;
-    background: none;
   }
 }

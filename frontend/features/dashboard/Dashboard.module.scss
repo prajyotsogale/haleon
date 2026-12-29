@@ -1,7 +1,7 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 
-$gap: 1.1rem;
+$gap: 1rem;
 
 .grid {
   display: grid;
@@ -12,7 +12,13 @@ $gap: 1.1rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  // Compact spacing shared by every panel; dialogs opened from them inherit it too.
   @include from('lg') {
+    --card-padding: 1.35rem;
+    --card-header-gap: 0.9rem;
+    --control-height: 2.7rem;
+    --form-gap: 0.75rem;
+
     grid-template:
       'recent balance side' auto
       'goals cashFlow side' auto

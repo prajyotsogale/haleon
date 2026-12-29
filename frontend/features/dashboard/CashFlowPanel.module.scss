@@ -6,6 +6,10 @@
 
   flex-direction: row;
   min-height: 9.6rem;
+
+  @include from('lg') {
+    min-height: 8.4rem;
+  }
 }
 
 .summary {

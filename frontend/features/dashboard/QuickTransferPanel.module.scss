@@ -4,13 +4,17 @@
 .payees {
   @include stack($space-3);
 
-  margin-bottom: $space-4;
+  margin-bottom: $space-3;
 }
 
 .row {
   @include flex(center, flex-start, 0.72rem);
 
   --payee-size: 3.3rem;
+
+  @include from('lg') {
+    --payee-size: 3rem;
+  }
 
   @include below('sm') {
     --payee-size: 2.9rem;
@@ -48,5 +52,5 @@
 }
 
 .submit {
-  margin-top: $space-2;
+  margin-top: $space-1;
 }

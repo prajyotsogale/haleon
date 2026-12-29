@@ -18,7 +18,7 @@
 }
 
 .md {
-  min-height: $control-height;
+  min-height: var(--control-height, #{$control-height});
   padding: $optical-offset $space-6 0;
   font-size: $font-size-lg;
 }

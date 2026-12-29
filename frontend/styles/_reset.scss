@@ -14,9 +14,10 @@ html {
   font-size: 0.9375rem;
   text-size-adjust: 100%;
 
-  // The desktop layout scales with the window; the rem component keeps browser text-size settings working.
+  // The desktop layout scales with the tighter window dimension so that the dashboard fits on one screen.
+  // The rem components keep browser text-size settings working.
   @include from('lg') {
-    font-size: clamp(0.84rem, 0.1rem + 0.93vw, 1.25rem);
+    font-size: clamp(0.75rem, min(0.1rem + 0.93vw, 0.05rem + 1.56vh), 1.25rem);
   }
 }
 

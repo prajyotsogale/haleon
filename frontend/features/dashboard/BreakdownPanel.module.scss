@@ -17,7 +17,11 @@
   z-index: 1;
   flex: none;
   width: 14.8rem;
-  height: 14.8rem;
+  aspect-ratio: 1;
+
+  @include from('lg') {
+    width: 13rem;
+  }
 }
 
 .total {
